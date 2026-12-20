@@ -1,1 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reza &amp; Zahra — Seven months of us</title>
+<meta name="theme-color" content="#12040a">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--
+  FILES: index.html (this) · style.css · script.js · music.mp3 (optional) · images/memory-01.jpg … memory-10.jpg
+  Search this file for "✏️" — every spot you can personalise is marked.
+-->
+<div class="grain" aria-hidden="true"></div>
+<div class="bar" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
 
+<!-- SCENE 01 · OPENING
+     ✏️ NAMES: change "Reza" and "Zahra" here, in the hero seal, the letter and the finale. -->
+<section id="intro">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="intro-in">
+    <p class="i1">for the person who made<br>ordinary days feel extraordinary</p>
+    <h1 class="i2">Reza <em>&amp;</em> Zahra</h1>
+    <button id="open" class="i3">Open our little universe</button>
+  </div>
+</section>
+
+<header class="top">
+  <span>R &amp; Z</span>
+  <!-- ✏️ MUSIC: put your song in the main folder and name it music.mp3 -->
+  <button id="music" aria-pressed="false" aria-label="Play music"><span></span><span></span><span></span></button>
+</header>
+
+<main id="site">
+
+<!-- SCENE 02 · HERO
+     ✏️ PHOTO: images/memory-01.jpg (change the filename to use another photo)
+     ✏️ DATE: edit the date text below, and in the seal text. -->
+<section class="hero">
+  <img class="bgimg" src="images/memory-01.jpg" alt="" data-par fetchpriority="high">
+  <div class="shade"></div>
+  <div class="seal" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#c" textLength="284" lengthAdjust="spacing">seven months of us, 23 december 2026, reza &amp; zahra, </textPath></text></svg>
+    <b>7</b>
+  </div>
+  <div class="hero-in">
+    <h2 class="big rv">Seven months<br>of <em>us.</em></h2>
+    <p class="lead rv">And somehow, every little moment became something worth remembering.</p>
+    <p class="meta rv"><time datetime="2026-12-23">23 December 2026</time><span>day <b id="days">214</b></span></p>
+  </div>
+  <p class="billing rv">a story of Reza &amp; Zahra, seven months in the making</p>
+</section>
+
+<!-- SCENE 03 · TIMELINE
+     ✏️ Each <li> is one chapter. Change the label (<small>), title (<h3>) and text (<p>).
+     Copy or delete whole <li> lines freely (use I, II, III… for the number). -->
+<section class="tl">
+  <h2 class="sec rv">Our little <em>timeline</em></h2>
+  <ol class="chap">
+    <li class="rv"><b>I</b><small>May 2026</small><h3>The beginning</h3><p>Something quiet began, and neither of us knew yet how much it would become.</p></li>
+    <li class="rv"><b>II</b><small>Early days</small><h3>First memories</h3><p>The first moments I would happily live all over again.</p></li>
+    <li class="rv"><b>III</b><small>Along the way</small><h3>The little things</h3><p>Small, unplanned details that slowly became my favourites.</p></li>
+    <li class="rv"><b>IV</b><small>Slowly, then all at once</small><h3>Closer</h3><p>Somewhere in between, “you” and “me” started to sound like “us”.</p></li>
+    <li class="rv"><b>V</b><small>23 December 2026</small><h3>Today</h3><p>Seven months in, and I’m still grateful it’s you.</p></li>
+  </ol>
+</section>
+
+<!-- SCENE 04 · MEMORY ARCHIVE
+     ✏️ Each <figure> line is one photo: change the filename in src and the caption in <figcaption>.
+     ADD a photo: copy a whole <figure> line, paste it below the last one, use images/memory-09.jpg (or -10).
+     REMOVE a photo: delete its line. The layout has ready-made positions for up to 10 photos. -->
+<section class="gal">
+  <h2 class="sec rv">The memory <em>archive</em></h2>
+  <div class="wall">
+    <figure class="ph rv"><button class="pic" aria-label="Open photo 1"><img src="images/memory-01.jpg" alt="Memory 1" loading="lazy" decoding="async"></button><figcaption>Us, unposed.</figcaption></figure>
+    <figure class="ph rv"><button class="pic" aria-label="Open photo 2"><img src="images/memory-02.jpg" alt="Memory 2" loading="lazy" decoding="async"></button><figcaption>A good day, simply.</figcaption></figure>
+    <figure class="ph rv"><button class="pic" aria-label="Open photo 3"><img src="images/memory-03.jpg" alt="Memory 3" loading="lazy" decoding="async"></button><figcaption>Quietly happy.</figcaption></figure>
+    <figure class="ph rv"><button class="pic" aria-label="Open photo 4"><img src="images/memory-04.jpg" alt="Memory 4" loading="lazy" decoding="async"></button><figcaption>The kind of laugh I remember.</figcaption></figure>
+    <figure class="ph rv"><button class="pic" aria-label="Open photo 5"><img src="images/memory-05.jpg" alt="Memory 5" loading="lazy" decoding="async"></button><figcaption>Ordinary, and perfect.</figcaption></figure>
+    <figure class="ph rv"><button class="pic" aria-label="Open photo 6"><img src="images/memory-06.jpg" alt="Memory 6" loading="lazy" decoding="async"></button><figcaption>Somewhere in between.</figcaption></figure>
+    <figure class="ph rv"><button class="pic" aria-label="Open photo 7"><img src="images/memory-07.jpg" alt="Memory 7" loading="lazy" decoding="async"></button><figcaption>Still one of my favourites.</figcaption></figure>
+    <figure class="ph rv"><button class="pic" aria-label="Open photo 8"><img src="images/memory-08.jpg" alt="Memory 8" loading="lazy" decoding="async"></button><figcaption>To be continued.</figcaption></figure>
+  </div>
+</section>
+
+<!-- SCENE 05 · LETTER
+     ✏️ Write your own words inside the <p> tags (add or remove <p> lines freely). -->
+<section class="letter">
+  <div class="paper rv">
+    <h2 class="hand" lang="id">Untuk Zahra,</h2>
+    <button id="read" aria-expanded="false" aria-controls="fold">Read my letter</button>
+    <div class="fold" id="fold" lang="id"><div>
+      <p>Tujuh bulan terdengar singkat, tapi buatku sudah cukup lama untuk menyadari satu hal: hari-hari biasa terasa lebih berarti sejak ada kamu.</p>
+      <p>Terima kasih sudah ada, sudah mau mendengarkan, dan sudah membuat hari-hariku terasa lebih ringan. Banyak hal kecil darimu yang mungkin tidak kamu sadari, tapi diam-diam selalu kuingat.</p>
+      <p>Aku tidak ingin menjanjikan hal-hal yang muluk. Aku hanya ingin terus belajar, terus hadir, dan terus berusaha menjadi orang yang baik untukmu.</p>
+      <p>Semoga di bulan-bulan berikutnya kita masih punya banyak tawa, banyak cerita, dan banyak hari biasa yang terasa istimewa.</p>
+      <p>Selamat tujuh bulan, Zahra. Terima kasih sudah menjadi bagian dari ceritaku.</p>
+      <p class="sign">Dengan sayang,<br><span class="hand">Reza</span></p>
+    </div></div>
+  </div>
+</section>
+
+<!-- SCENE 06 · THE LITTLE THINGS  ✏️ Edit the sentences; keep the <em> part for the italic phrase. -->
+<section class="lit" aria-label="The little things">
+  <p class="rv">The conversations <em>that never felt long enough.</em></p>
+  <p class="rv">The ordinary days <em>that became special.</em></p>
+  <p class="rv">The little moments <em>I wish I could replay.</em></p>
+  <p class="rv">The memories <em>that still make me smile.</em></p>
+</section>
+
+<!-- SCENE 07 · FINALE
+     ✏️ PHOTO: images/memory-08.jpg (change the filename to use another photo) -->
+<section class="fin">
+  <img class="bgimg" src="images/memory-08.jpg" alt="" data-par>
+  <div class="shade"></div>
+  <div class="fin-in">
+    <p class="msg rv">To more memories, more laughter, more little adventures, and more chapters of us.</p>
+    <h2 class="end rv">Happy 7 Months, Zahra.</h2>
+    <p class="sign hand rv">With love, Reza.</p>
+    <a class="again rv" href="#">begin again</a>
+  </div>
+</section>
+
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="x" aria-label="Close">×</button>
+  <button class="pv" aria-label="Previous photo">‹</button>
+  <button class="nx" aria-label="Next photo">›</button>
+  <img class="sw" alt=""><p></p>
+</div>
+
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<script src="script.js" defer></script>
+</body>
+</html>
