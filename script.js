@@ -71,6 +71,7 @@ addEventListener('scroll', tick, { passive: true }); addEventListener('resize', 
 /* ---- Opening → main site ---- */
 $('#open').addEventListener('click', () => {
   root.classList.add('open');
+  if (MUSIC) { au.volume = .55; au.play().then(() => mark(true)).catch(() => {}); } /* music starts on this tap */
   let k = 0; const id = setInterval(() => stars.warp(Math.min(.012, k += .0006)), 50);
   setTimeout(() => { site.inert = false; root.classList.remove('lock'); dust.go(); reveal(); tick(); }, 1000);
   setTimeout(() => { clearInterval(id); stars.stop(); }, 2800);
@@ -109,6 +110,26 @@ rd.addEventListener('click', () => {
   paper.classList.add('on'); rd.setAttribute('aria-expanded', 'true'); rd.hidden = true;
   fold.tabIndex = -1; fold.focus({ preventScroll: true });
   setTimeout(() => paper.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }), 500);
+});
+
+/* ---- Little surprises: tap anywhere for floating hearts, tap the seal for a message ---- */
+/* ✏️ Edit the seal messages here */
+const SAY = ['Cieee, tujuh bulan!', 'Makasih ya, Zahra', 'Peluk jauh dari Reza', 'Kamu bikin hariku lucu', 'Tuh kan, senyum 🙂', 'Masih mau lanjut? Mau dong'];
+const pop = (x, y, n) => {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'); s.className = 'pf';
+    s.textContent = ['♥', '✦', '♡'][i % 3];
+    s.style.cssText = `left:${x}px;top:${y}px;color:${i % 2 ? '#e6cfa3' : '#c79a98'};font-size:${12 + Math.random() * 14}px;--dx:${(Math.random() - .5) * 140}px;--dy:${-60 - Math.random() * 100}px;--r:${(Math.random() - .5) * 70}deg`;
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1600);
+  }
+};
+site.addEventListener('click', e => { if (!calm && !e.target.closest('button,a')) pop(e.clientX, e.clientY, 5); });
+const seal = $('.seal'), say = $('.say'); let si = 0, st;
+seal.addEventListener('click', () => {
+  const r = seal.getBoundingClientRect();
+  if (!calm) { pop(r.left + r.width / 2, r.top + r.height / 2, 9); seal.classList.add('hop'); setTimeout(() => seal.classList.remove('hop'), 1500); }
+  say.textContent = SAY[si++ % SAY.length]; say.classList.add('on');
+  clearTimeout(st); st = setTimeout(() => say.classList.remove('on'), 2400);
 });
 
 /* ---- Music (never autoplays; page works fine without music.mp3) ---- */

@@ -46,10 +46,11 @@
 <section class="hero">
   <img class="bgimg" src="images/memory-01.jpg" alt="" data-par fetchpriority="high">
   <div class="shade"></div>
-  <div class="seal" aria-hidden="true">
-    <svg viewBox="0 0 120 120"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#c" textLength="284" lengthAdjust="spacing">seven months of us, 23 december 2026, reza &amp; zahra, </textPath></text></svg>
-    <b>7</b>
-  </div>
+  <!-- ✏️ Tap the seal for a surprise. Edit the little messages in script.js (const SAY) -->
+  <button class="seal" aria-label="Tap for a little surprise">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><g class="ring"><text><textPath href="#c" textLength="284" lengthAdjust="spacing">seven months of us, 23 december 2026, reza &amp; zahra, </textPath></text></g><text class="n" x="60" y="60" text-anchor="middle" dominant-baseline="central">7</text></svg>
+    <span class="say" aria-live="polite"></span>
+  </button>
   <div class="hero-in">
     <h2 class="big rv">Seven months<br>of <em>us.</em></h2>
     <p class="lead rv">And somehow, every little moment became something worth remembering.</p>
